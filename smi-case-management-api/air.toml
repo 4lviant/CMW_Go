@@ -1,0 +1,15 @@
+# Config file for `air`
+[build]
+cmd = "swag init && go run main.go"
+bin = "main"
+full_bin = "main"
+
+[log]
+level = "debug"
+
+[watch]
+include = ["."]
+exclude = ["docs", "vendor"]
+
+[delay]
+after = 500

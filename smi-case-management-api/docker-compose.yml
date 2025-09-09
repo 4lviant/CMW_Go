@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  # nginx:
+  #   container_name: ${APP_NAME}-${APP_ENV}_nginx
+  #   image: nginx:latest
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   restart: always
+  #   volumes:
+  #     - ./docker/nginx/conf/${APP_ENV}/:/etc/nginx/conf.d/:ro
+  #     - ./docker/nginx/certs/${APP_ENV}:/etc/nginx/ssl
+  #   depends_on:
+  #     - smi-case-management-api
+
+  smi-case-management-api:
+    container_name: ${APP_NAME}-${APP_ENV}
+    image: ${APP_NAME}:${APP_ENV}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - IMAGE_NAME=${APP_NAME}-${APP_ENV}
+    ports:
+      - "8001:${SERVER_PORT}"
+    restart: always
+    volumes:
+      - .:/app
+      - "/etc/localtime:/etc/localtime:ro"
+      - "/etc/timezone:/etc/timezone:ro"
+    command: ["/smi-case-management-api"]
+
+    # networks:
+    #   default:
+    #     aliases:
+    #       - www.smi-case-management-api.com

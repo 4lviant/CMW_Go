@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "SMI Case Management API",
+    "type": "go",
+    "request": "launch",
+    "mode": "debug",
+    "program": "${workspaceFolder}/main.go",
+    "env": {},
+    "args": [],
+    "buildFlags": "-tags=arm64"
+  }]
+}

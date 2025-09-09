@@ -1,0 +1,4022 @@
+basePath: /
+definitions:
+  requests.PatchActivity:
+    properties:
+      activityStatusID:
+        example: 156
+        type: integer
+      doneDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      doneUser:
+        example: wensky
+        type: string
+      inprogressDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      inprogressUser:
+        example: wensky
+        type: string
+      openDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      openUser:
+        example: wensky
+        type: string
+    type: object
+  requests.PatchDocumentChecklist:
+    properties:
+      isMarked:
+        example: true
+        type: boolean
+      markedBy:
+        example: wensky
+        type: string
+      markedDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+    type: object
+  requests.PatchFinalDiagnose:
+    properties:
+      finalDiagnose1:
+        type: integer
+      finalDiagnose2:
+        type: integer
+      finalDiagnose3:
+        type: integer
+      finalDiagnose4:
+        type: integer
+      finalDiagnose5:
+        type: integer
+      finalDiagnoseCause:
+        type: string
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  requests.PatchPreDiagnose:
+    properties:
+      initialDiagnoseDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      preDiagnose1:
+        type: integer
+      preDiagnose2:
+        type: integer
+      preDiagnose3:
+        type: integer
+      preDiagnose4:
+        type: integer
+      preDiagnose5:
+        type: integer
+    type: object
+  requests.PostActivity:
+    properties:
+      activityCategoryID:
+        example: 1
+        type: integer
+      activityProcess:
+        example: Pre-Admission
+        type: string
+      activityStatusID:
+        example: 156
+        type: integer
+      activitySubjectID:
+        example: 1
+        type: integer
+      caseID:
+        example: 52483
+        type: integer
+      createdBy:
+        example: wensky
+        type: string
+      createdDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      notes:
+        example: Activity untuk approval
+        type: string
+    type: object
+  requests.PostActivityDocumentChecklist:
+    properties:
+      createdBy:
+        example: wensky
+        type: string
+      createdDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      docCategoryID:
+        example: 1
+        type: integer
+      docSectionID:
+        example: 1
+        type: integer
+      docTypeID:
+        example: 1
+        type: integer
+      isMarked:
+        example: true
+        type: boolean
+    type: object
+  requests.PostActivityRemark:
+    properties:
+      caller:
+        example: Wensky
+        type: string
+      callerContact:
+        example: "08123456789"
+        type: string
+      createdBy:
+        example: wensky
+        type: string
+      createdDate:
+        type: string
+      remark:
+        example: Activity untuk approval
+        type: string
+    type: object
+  requests.PostPreAdmission:
+    properties:
+      admissionDate:
+        type: string
+      beneficiaryId:
+        type: integer
+      beneficiaryPlanId:
+        type: integer
+      caseId:
+        type: integer
+      caseNo:
+        type: string
+      caseStatusId:
+        type: integer
+      claimTypeId:
+        type: integer
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      doctorName:
+        type: string
+      isDeleted:
+        type: integer
+      medicalServiceId:
+        type: integer
+      planId:
+        type: integer
+      providerId:
+        type: integer
+      registrationDate:
+        type: string
+      remarks:
+        type: string
+      requestorTypeId:
+        type: integer
+      subMedicalServiceId:
+        type: integer
+    type: object
+  requests.PostPreAdmissionAssessment:
+    properties:
+      caseAssessment:
+        $ref: '#/definitions/requests.PostPreAdmissionAssessment_CaseAssessment'
+      caseMonitoring:
+        $ref: '#/definitions/requests.PostPreAdmissionAssessment_CaseMonitoring'
+      caseRelatedCondition:
+        items:
+          $ref: '#/definitions/requests.PostPreAdmissionAssessment_CaseRelatedCondition'
+        type: array
+    type: object
+  requests.PostPreAdmissionAssessment_CaseAssessment:
+    properties:
+      createBy:
+        type: string
+      createDate:
+        type: string
+      medicNo:
+        type: string
+      practitionerName:
+        type: string
+      procedures:
+        type: string
+      roomClassId:
+        type: integer
+      roomNo:
+        type: string
+      roomPrice:
+        type: number
+      roomTypeId:
+        type: integer
+    type: object
+  requests.PostPreAdmissionAssessment_CaseMonitoring:
+    properties:
+      caseId:
+        type: integer
+      cause:
+        type: string
+      createBy:
+        type: string
+      createDate:
+        type: string
+      generalCondition:
+        type: string
+      hospitalizeIndication:
+        type: string
+      isDeleted:
+        type: boolean
+      monitoringCategoryId:
+        type: integer
+      monitoringDate:
+        type: string
+      monitoringNote:
+        type: string
+      monitoringTime:
+        type: string
+      pressureDis:
+        type: integer
+      pressureSis:
+        type: integer
+      pulse:
+        type: integer
+      respiratory:
+        type: integer
+      symptom:
+        type: string
+      symptomDate:
+        type: string
+      temperature:
+        type: number
+      therapyPlan:
+        type: string
+    type: object
+  requests.PostPreAdmissionAssessment_CaseRelatedCondition:
+    properties:
+      caseId:
+        type: integer
+      createBy:
+        type: string
+      createDate:
+        type: string
+      isDeleted:
+        type: boolean
+      relatedConditionId:
+        type: integer
+    type: object
+  requests.PostSearchCase:
+    properties:
+      admissionDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      caseStatusID:
+        example: 50
+        type: integer
+      claimTypeID:
+        example: 50
+        type: integer
+      clientCardNo:
+        example: "12039424983124"
+        type: string
+      clientMemberID:
+        example: "2351454234"
+        type: string
+      corporateID:
+        example: 156
+        type: integer
+      payerID:
+        example: 156
+        type: integer
+      providerID:
+        example: 50
+        type: integer
+    type: object
+  requests.PutMarkedDocument:
+    properties:
+      isMarked:
+        example: true
+        type: boolean
+      markedBy:
+        example: wensky
+        type: string
+      markedDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+    type: object
+  requests.PutPreAdmission:
+    properties:
+      admissionDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      claimTypeId:
+        example: 1
+        type: integer
+      doctorName:
+        example: wensky
+        type: string
+      medicalServiceId:
+        example: 1
+        type: integer
+      planId:
+        example: 1
+        type: integer
+      providerId:
+        example: 1
+        type: integer
+      registerDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+      remarks:
+        example: wensky
+        type: string
+      subMedicalServiceId:
+        example: 1
+        type: integer
+      updatedBy:
+        example: wensky
+        type: string
+      updatedDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+    type: object
+  requests.PutPreAdmissionAssessment:
+    properties:
+      caseAssessment:
+        $ref: '#/definitions/requests.PutPreAdmissionAssessment_CaseAssessment'
+      caseRelatedCondition:
+        items:
+          $ref: '#/definitions/requests.PutPreAdmissionAssessment_CaseRelatedCondition'
+        type: array
+      cause:
+        type: string
+      generalCondition:
+        type: string
+      hospitalizeIndication:
+        type: string
+      isDeleted:
+        type: boolean
+      monitoringCategoryId:
+        type: integer
+      monitoringDate:
+        type: string
+      monitoringNote:
+        type: string
+      monitoringTime:
+        type: string
+      pressureDis:
+        type: integer
+      pressureSis:
+        type: integer
+      pulse:
+        type: integer
+      respiratory:
+        type: integer
+      symptom:
+        description: MonitoringId          int                                              `json:"monitoringId"`
+        type: string
+      symptomDate:
+        type: string
+      temperature:
+        type: number
+      therapyPlan:
+        type: string
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  requests.PutPreAdmissionAssessment_CaseAssessment:
+    properties:
+      medicNo:
+        type: string
+      practitionerName:
+        type: string
+      procedures:
+        type: string
+      roomClassId:
+        type: integer
+      roomNo:
+        type: string
+      roomPrice:
+        type: number
+      roomTypeId:
+        type: integer
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  requests.PutPreAdmissionAssessment_CaseRelatedCondition:
+    properties:
+      isDeleted:
+        type: boolean
+      relatedConditionId:
+        description: CaseId             int       `json:"caseId"`
+        type: integer
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  requests.PutStatusApproval:
+    properties:
+      reason:
+        type: string
+      statusId:
+        type: integer
+      updateBy:
+        type: string
+      updateDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+    type: object
+  responses.BillingSummary_ClaimDetail:
+    properties:
+      approved:
+        type: number
+      benefitCode:
+        type: string
+      benefitId:
+        type: integer
+      benefitName:
+        type: string
+      claimDetailId:
+        type: integer
+      excess:
+        type: number
+      incurred:
+        type: number
+      remarks:
+        type: string
+    type: object
+  responses.BillingSummary_Corporate:
+    properties:
+      corporateId:
+        type: integer
+      corporateName:
+        type: string
+    type: object
+  responses.BillingSummary_Payer:
+    properties:
+      payerId:
+        type: integer
+      payerName:
+        type: string
+    type: object
+  responses.BillingSummary_TotalAmount:
+    properties:
+      totalApproved:
+        type: number
+      totalExcess:
+        type: number
+      totalIncurred:
+        type: number
+    type: object
+  responses.CaseAdmission_FinalDiagnose_ICD:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  responses.CaseAdmission_InitialDiagnose_ICD:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  responses.CaseSummary_BillingSummary:
+    properties:
+      caseId:
+        type: integer
+      claimDetails:
+        items:
+          $ref: '#/definitions/responses.BillingSummary_ClaimDetail'
+        type: array
+      corporate:
+        $ref: '#/definitions/responses.BillingSummary_Corporate'
+      id:
+        type: integer
+      payer:
+        $ref: '#/definitions/responses.BillingSummary_Payer'
+      totalAmounts:
+        $ref: '#/definitions/responses.BillingSummary_TotalAmount'
+    type: object
+  responses.CaseSummary_CasesAdmission:
+    properties:
+      admissionDate:
+        type: string
+      beneficiary:
+        $ref: '#/definitions/responses.CasesAdmission_Beneficiary'
+      beneficiaryPlan:
+        $ref: '#/definitions/responses.CasesAdmission_BeneficiaryPlan'
+      beneficiaryPlanId:
+        type: integer
+      caseId:
+        type: integer
+      caseNo:
+        type: string
+      casesId:
+        type: integer
+      claimType:
+        $ref: '#/definitions/responses.CasesAdmission_ClaimType'
+      corporate:
+        $ref: '#/definitions/responses.CasesAdmission_Corporate'
+      createBy:
+        type: string
+      createDate:
+        type: string
+      dischargeDate:
+        type: string
+      doctorName:
+        type: string
+      finalDiagnose:
+        $ref: '#/definitions/responses.CasesAdmission_FinalDiagnose'
+      individualPolicy:
+        $ref: '#/definitions/responses.CasesAdmission_IndividualPolicy'
+      initialDiagnose:
+        $ref: '#/definitions/responses.CasesAdmission_InitialDiagnose'
+      isDeleted:
+        type: boolean
+      isHighPlan:
+        type: boolean
+      linkCaseId:
+        type: integer
+      medicalService:
+        $ref: '#/definitions/responses.CasesAdmission_MedicalService'
+      pathBeneficiaryIdCard:
+        type: string
+      pathBeneficiaryPhoto:
+        type: string
+      pathBeneficiarySignature:
+        type: string
+      payer:
+        $ref: '#/definitions/responses.CasesAdmission_Payer'
+      plan:
+        $ref: '#/definitions/responses.CasesAdmission_Plan'
+      policy:
+        $ref: '#/definitions/responses.CasesAdmission_Policy'
+      provider:
+        $ref: '#/definitions/responses.CasesAdmission_Provider'
+      reason:
+        type: string
+      reasonClaimTypeId:
+        type: integer
+      registrationDate:
+        type: string
+      remarks:
+        type: string
+      requestorTypeId:
+        type: integer
+      status:
+        $ref: '#/definitions/responses.CasesAdmission_Status'
+      subMedicalService:
+        $ref: '#/definitions/responses.CasesAdmission_SubMedicalService'
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  responses.CaseSummary_MemberInformation:
+    properties:
+      beneficiaryPlan:
+        $ref: '#/definitions/responses.MemberInformation_BeneficiaryPlan'
+      birthDate:
+        type: string
+      cardNumber:
+        type: string
+      corporate:
+        $ref: '#/definitions/responses.MemberInformation_Corporate'
+      expiredDate:
+        type: string
+      id:
+        type: integer
+      individualPolicy:
+        $ref: '#/definitions/responses.MemberInformation_IndividualPolicy'
+      joinDate:
+        type: string
+      memberId:
+        type: string
+      patientName:
+        type: string
+      payer:
+        $ref: '#/definitions/responses.Payer'
+      policyHolder:
+        $ref: '#/definitions/responses.MemberInformation_PolicyHolder'
+    type: object
+  responses.CasesAdmission_Beneficiary:
+    properties:
+      birthDate:
+        type: string
+      cardNo:
+        type: string
+      expiredDate:
+        type: string
+      id:
+        type: integer
+      joinDate:
+        type: string
+      memberId:
+        type: string
+      memberName:
+        type: string
+    type: object
+  responses.CasesAdmission_BeneficiaryPlan:
+    properties:
+      id:
+        type: integer
+      planId:
+        type: integer
+    type: object
+  responses.CasesAdmission_ClaimType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_Corporate:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_FinalDiagnose:
+    properties:
+      cause:
+        type: string
+      icd:
+        items:
+          $ref: '#/definitions/responses.CaseAdmission_FinalDiagnose_ICD'
+        type: array
+    type: object
+  responses.CasesAdmission_IndividualPolicy:
+    properties:
+      id:
+        type: integer
+      policyNo:
+        type: string
+    type: object
+  responses.CasesAdmission_InitialDiagnose:
+    properties:
+      cause:
+        type: string
+      date:
+        type: string
+      icd:
+        items:
+          $ref: '#/definitions/responses.CaseAdmission_InitialDiagnose_ICD'
+        type: array
+    type: object
+  responses.CasesAdmission_MedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_Payer:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_Plan:
+    properties:
+      codePlan:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_Policy:
+    properties:
+      id:
+        type: integer
+      policyHolder:
+        type: string
+    type: object
+  responses.CasesAdmission_Provider:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_Status:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.CasesAdmission_SubMedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivity:
+    properties:
+      activityCategory:
+        $ref: '#/definitions/responses.GetActivity_ActivityCategory'
+      activityProcess:
+        type: string
+      activityStatus:
+        $ref: '#/definitions/responses.GetActivity_ActivityStatus'
+      activitySubject:
+        $ref: '#/definitions/responses.GetActivity_ActivitySubject'
+      case:
+        $ref: '#/definitions/responses.GetActivity_Case'
+      id:
+        type: integer
+      notes:
+        type: string
+      remarkCount:
+        type: integer
+    type: object
+  responses.GetActivity_ActivityCategory:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivity_ActivityStatus:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivity_ActivitySubject:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivity_Case:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.GetActivityCategory:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      remark:
+        type: string
+    type: object
+  responses.GetActivityDocChecklist:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.GetActivityDocChecklist_Activity'
+      createdBy:
+        type: string
+      createdDate:
+        description: CreatedDate *time.Time                                `json:"createdDate"`
+        type: string
+      docCategory:
+        $ref: '#/definitions/responses.GetActivityDocChecklist_DocCategoryMaster'
+      docSection:
+        $ref: '#/definitions/responses.GetActivityDocChecklist_DocSectionMaster'
+      docType:
+        $ref: '#/definitions/responses.GetActivityDocChecklist_DocTypeMaster'
+      id:
+        type: integer
+      isMarked:
+        type: boolean
+      markedBy:
+        type: string
+      markedDate:
+        description: MarkedDate  *time.Time                                `json:"markedDate"`
+        type: string
+    type: object
+  responses.GetActivityDocChecklist_Activity:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.GetActivityDocChecklist_DocCategoryMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklist_DocSectionMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklist_DocTypeMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_Activity'
+      activityCategory:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_ActivityCategory'
+      activityRemark:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_ActivityRemark'
+      activitySubject:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_ActivitySubject'
+      docCategory:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_DocCategory'
+      docSection:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_DocSection'
+      docType:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_DocType'
+      documentChecklist:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_ActivityDocChecklist'
+      status:
+        $ref: '#/definitions/responses.GetActivityDocChecklistSec_Status'
+    type: object
+  responses.GetActivityDocChecklistSec_Activity:
+    properties:
+      activityProcess:
+        type: string
+      caseId:
+        type: integer
+      id:
+        type: integer
+      notes:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_ActivityCategory:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_ActivityDocChecklist:
+    properties:
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      id:
+        type: integer
+      isMarked:
+        type: boolean
+      markedBy:
+        type: string
+      markedDate:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_ActivityRemark:
+    properties:
+      caller:
+        type: string
+      callerContact:
+        type: string
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      id:
+        type: integer
+      remark:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_ActivitySubject:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_DocCategory:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_DocSection:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_DocType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityDocChecklistSec_Status:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetActivityStatus:
+    properties:
+      code:
+        type: string
+      groupName:
+        type: string
+      id:
+        type: integer
+      isDeleted:
+        type: boolean
+      name:
+        type: string
+      statusDesc:
+        type: string
+    type: object
+  responses.GetActivitySubject:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      remark:
+        type: string
+    type: object
+  responses.GetCaseDetail:
+    properties:
+      beneficiary:
+        $ref: '#/definitions/responses.GetCaseDetail_Beneficiary'
+      case:
+        $ref: '#/definitions/responses.GetCaseDetail_Case'
+      corporate:
+        $ref: '#/definitions/responses.GetCaseDetail_Corporate'
+      individualPolicy:
+        $ref: '#/definitions/responses.GetCaseDetail_IndPolicy'
+      medicalService:
+        $ref: '#/definitions/responses.GetCaseDetail_MedicalService'
+      payer:
+        $ref: '#/definitions/responses.GetCaseDetail_Payer'
+      planMaster:
+        $ref: '#/definitions/responses.GetCaseDetail_PlanMaster'
+      policy:
+        $ref: '#/definitions/responses.GetCaseDetail_Policy'
+      provider:
+        $ref: '#/definitions/responses.GetCaseDetail_Provider'
+      subMedicalService:
+        $ref: '#/definitions/responses.GetCaseDetail_SubMedicalService'
+    type: object
+  responses.GetCaseDetail_Beneficiary:
+    properties:
+      beneficiaryId:
+        type: integer
+      cardNo:
+        type: string
+      memberId:
+        type: string
+      memberName:
+        type: string
+    type: object
+  responses.GetCaseDetail_Case:
+    properties:
+      admissionDate:
+        type: string
+      caseNo:
+        type: string
+      casesId:
+        type: integer
+    type: object
+  responses.GetCaseDetail_Corporate:
+    properties:
+      corporateId:
+        type: integer
+      corporateName:
+        type: string
+    type: object
+  responses.GetCaseDetail_IndPolicy:
+    properties:
+      indPolicyNo:
+        type: string
+      indpolId:
+        type: integer
+    type: object
+  responses.GetCaseDetail_MedicalService:
+    properties:
+      medicalServiceId:
+        type: integer
+      medicalServiceName:
+        type: string
+    type: object
+  responses.GetCaseDetail_Payer:
+    properties:
+      payerId:
+        type: integer
+      payerName:
+        type: string
+    type: object
+  responses.GetCaseDetail_PlanMaster:
+    properties:
+      codePlan:
+        type: string
+      plan:
+        type: string
+      planId:
+        type: integer
+    type: object
+  responses.GetCaseDetail_Policy:
+    properties:
+      idPolicy:
+        type: integer
+      policyHolder:
+        type: string
+      policyNo:
+        type: string
+    type: object
+  responses.GetCaseDetail_Provider:
+    properties:
+      providerId:
+        type: integer
+      providerName:
+        type: string
+    type: object
+  responses.GetCaseDetail_SubMedicalService:
+    properties:
+      subMedicalId:
+        type: integer
+      subMedicalService:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData:
+    properties:
+      activities:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_Activity'
+        type: array
+      caseRelatedCondition:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseRelatedCondition'
+        type: array
+      casesAdmission:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_Case'
+        type: array
+      documentChecklist:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist'
+        type: array
+      memberInformation:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary'
+        type: array
+      monitoringAssessment:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseMonitoring'
+        type: array
+    type: object
+  responses.GetCasePreAdmissionData_Activity:
+    properties:
+      activityCategory:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Activity_ActivityCategoryMaster'
+      activityProcess:
+        type: string
+      activityStatus:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Activity_Status'
+      activitySubject:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Activity_ActivitySubjectMaster'
+      caseId:
+        type: integer
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      doneDate:
+        type: string
+      doneUser:
+        type: string
+      id:
+        type: integer
+      inProgressDate:
+        type: string
+      inProgressUser:
+        type: string
+      notes:
+        type: string
+      openDate:
+        type: string
+      openUser:
+        type: string
+      remarkCount:
+        type: integer
+    type: object
+  responses.GetCasePreAdmissionData_Activity_ActivityCategoryMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Activity_ActivitySubjectMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Activity_Status:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+      groupName:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_Activity'
+      cases:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_Case'
+      category:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_DocCategoryMaster'
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      idDocCheckList:
+        type: integer
+      isMarked:
+        type: boolean
+      markedBy:
+        type: string
+      markedDate:
+        type: string
+      section:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_DocSectionMaster'
+      type:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_DocTypeMaster'
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_Activity:
+    properties:
+      id:
+        type: integer
+      status:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_ActivityDocChecklist_Activity_Status'
+      statusActivityId:
+        type: integer
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_Activity_Status:
+    properties:
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_Case:
+    properties:
+      caseId:
+        type: integer
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_DocCategoryMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_DocSectionMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_ActivityDocChecklist_DocTypeMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary:
+    properties:
+      beneficiaryPlan:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary_BeneficiaryPlan'
+      birthDate:
+        type: string
+      cardNumber:
+        type: string
+      corporate:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary_Corporate'
+      expiredDate:
+        type: string
+      id:
+        type: integer
+      individualPolicy:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary_IndPolicy'
+      joinDate:
+        type: string
+      memberId:
+        description: should be not null
+        type: string
+      patientName:
+        type: string
+      payer:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary_Payer'
+      policyHolder:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Beneficiary_Policy'
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary_BeneficiaryPlan:
+    properties:
+      id:
+        type: integer
+      planId:
+        type: integer
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary_Corporate:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary_IndPolicy:
+    properties:
+      id:
+        description: should be not null
+        type: integer
+      policyNo:
+        description: should be not null
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary_Payer:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Beneficiary_Policy:
+    properties:
+      id:
+        type: integer
+      policyNo:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case:
+    properties:
+      admissionDate:
+        type: string
+      beneficiary:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_Beneficiary'
+      beneficiaryPlanId:
+        type: integer
+      caseId:
+        type: integer
+      caseNo:
+        type: string
+      casesId:
+        type: integer
+      claimType:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_ClaimType'
+      createBy:
+        type: string
+      createDate:
+        type: string
+      dischargeDate:
+        type: string
+      doctorName:
+        type: string
+      finalDiagnose:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_FinalDiagnose'
+      initialDiagnose:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_InitialDiagnose'
+      isDeleted:
+        type: boolean
+      isHighPlan:
+        type: boolean
+      linkCaseId:
+        type: integer
+      medicalService:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_MedicalService'
+      pathBeneficiaryIdCard:
+        type: string
+      pathBeneficiaryPhoto:
+        type: string
+      pathBeneficiarySignature:
+        type: string
+      plan:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_PlanMaster'
+      provider:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_Provider'
+      reason:
+        type: string
+      reasonClaimTypeId:
+        type: integer
+      registrationDate:
+        type: string
+      remarks:
+        description: |-
+          InitialDiagnoseDate      *string                                        `json:"initialDiagnoseDate"`
+          InitialDiagnoseCause     *string                                        `json:"initialDiagnoseCause"`
+          FinalDiagnoseCause       *string                                        `json:"finalDiagnoseCause"`
+        type: string
+      requestorTypeId:
+        type: integer
+      status:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_Status'
+      subMedicalService:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_SubMedicalService'
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_Beneficiary:
+    properties:
+      id:
+        type: integer
+      memberName:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_ClaimType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_FinalDiagnose:
+    properties:
+      cause:
+        type: string
+      icd:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_FinalDiagnose_Icd'
+        type: array
+    type: object
+  responses.GetCasePreAdmissionData_Case_FinalDiagnose_Icd:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_InitialDiagnose:
+    properties:
+      cause:
+        type: string
+      date:
+        type: string
+      icd:
+        items:
+          $ref: '#/definitions/responses.GetCasePreAdmissionData_Case_InitialDiagnose_Icd'
+        type: array
+    type: object
+  responses.GetCasePreAdmissionData_Case_InitialDiagnose_Icd:
+    properties:
+      code:
+        type: string
+      description:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_MedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_PlanMaster:
+    properties:
+      codePlan:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_Provider:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_Status:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_Case_SubMedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseMonitoring:
+    properties:
+      assessment:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment'
+      caseId:
+        type: integer
+      caseMonitoringId:
+        type: integer
+      cause:
+        type: string
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      generalCondition:
+        type: string
+      hospitalizeIndication:
+        type: string
+      isDeleted:
+        type: boolean
+      monitoringCategory:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseMonitoring_MonitoringCategory'
+      monitoringCategoryId:
+        type: integer
+      monitoringDate:
+        type: string
+      monitoringNote:
+        type: string
+      monitoringTime:
+        type: string
+      pressureDis:
+        type: integer
+      pressureSis:
+        type: integer
+      pulse:
+        type: integer
+      respiratory:
+        type: integer
+      symptom:
+        type: string
+      symptomDate:
+        type: string
+      symptomTime:
+        type: string
+      temperature:
+        type: number
+      therapyPlan:
+        type: string
+      updatedBy:
+        type: string
+      updatedDate:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment:
+    properties:
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      id:
+        type: integer
+      isDeleted:
+        type: boolean
+      medicNo:
+        type: string
+      practitionerName:
+        type: string
+      procedures:
+        type: string
+      roomClass:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment_RoomClass'
+      roomNo:
+        type: string
+      roomPrice:
+        type: number
+      roomType:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment_RoomType'
+      updatedBy:
+        type: string
+      updatedDate:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment_RoomClass:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseMonitoring_CaseAssessment_RoomType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseMonitoring_MonitoringCategory:
+    properties:
+      name:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseRelatedCondition:
+    properties:
+      caseId:
+        type: integer
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      id:
+        type: integer
+      isDeleted:
+        type: boolean
+      relatedCondition:
+        $ref: '#/definitions/responses.GetCasePreAdmissionData_CaseRelatedCondition_RelatedCondition'
+      relatedConditionId:
+        type: integer
+      updatedBy:
+        type: string
+      updatedDate:
+        type: string
+    type: object
+  responses.GetCasePreAdmissionData_CaseRelatedCondition_RelatedCondition:
+    properties:
+      name:
+        type: string
+    type: object
+  responses.GetCaseSummary:
+    properties:
+      billingSummary:
+        $ref: '#/definitions/responses.CaseSummary_BillingSummary'
+      casesAdmission:
+        $ref: '#/definitions/responses.CaseSummary_CasesAdmission'
+      memberInformation:
+        items:
+          $ref: '#/definitions/responses.CaseSummary_MemberInformation'
+        type: array
+    type: object
+  responses.GetClaimType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetDocCategory:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      remark:
+        type: string
+    type: object
+  responses.GetDocChecklist:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.GetDocChecklist_Activity'
+      activityDoc:
+        $ref: '#/definitions/responses.GetDocChecklist_ActivityDoc'
+      cases:
+        $ref: '#/definitions/responses.GetDocChecklist_Cases'
+      docCategory:
+        $ref: '#/definitions/responses.GetDocChecklist_DocCategory'
+      docSection:
+        $ref: '#/definitions/responses.GetDocChecklist_DocSection'
+      docType:
+        $ref: '#/definitions/responses.GetDocChecklist_DocType'
+      status:
+        $ref: '#/definitions/responses.GetDocChecklist_Status'
+    type: object
+  responses.GetDocChecklist_Activity:
+    properties:
+      id:
+        type: integer
+      idStatus:
+        type: integer
+    type: object
+  responses.GetDocChecklist_ActivityDoc:
+    properties:
+      createdBy:
+        type: string
+      createdDate:
+        type: string
+      id:
+        type: integer
+      isMarked:
+        type: boolean
+      markedBy:
+        type: string
+      markedDate:
+        type: string
+    type: object
+  responses.GetDocChecklist_Cases:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.GetDocChecklist_DocCategory:
+    properties:
+      categoryDocument:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.GetDocChecklist_DocSection:
+    properties:
+      id:
+        type: integer
+      sectionProcess:
+        type: string
+    type: object
+  responses.GetDocChecklist_DocType:
+    properties:
+      docType:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.GetDocChecklist_Status:
+    properties:
+      name:
+        type: string
+    type: object
+  responses.GetDocSection:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      remark:
+        type: string
+    type: object
+  responses.GetDocType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      remark:
+        type: string
+    type: object
+  responses.GetInitialAndFinalDiagnose:
+    properties:
+      caseID:
+        type: integer
+      finalDiagnose:
+        items:
+          $ref: '#/definitions/responses.GetInitialAndFinalDiagnose_Icd'
+        type: array
+      finalDiagnoseCause:
+        type: string
+      preDiagnose:
+        items:
+          $ref: '#/definitions/responses.GetInitialAndFinalDiagnose_Icd'
+        type: array
+      preDiagnoseCause:
+        type: string
+      preDiagnoseDate:
+        type: string
+    type: object
+  responses.GetInitialAndFinalDiagnose_Icd:
+    properties:
+      icdCode:
+        type: string
+      icdDescription:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.GetMedicalService:
+    properties:
+      medicalService:
+        $ref: '#/definitions/responses.GetMedicalService_MedicalService'
+      planMaster:
+        $ref: '#/definitions/responses.GetMedicalService_PlanMaster'
+    type: object
+  responses.GetMedicalService_MedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetMedicalService_PlanMaster:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.GetMemberInformation:
+    properties:
+      beneficiary:
+        $ref: '#/definitions/responses.GetMemberInformation_Beneficiary'
+      beneficiaryPlan:
+        $ref: '#/definitions/responses.GetMemberInformation_BeneficiaryPlan'
+      corporate:
+        $ref: '#/definitions/responses.GetMemberInformation_Corporate'
+      indPolicy:
+        $ref: '#/definitions/responses.GetMemberInformation_IndPolicy'
+      payer:
+        $ref: '#/definitions/responses.GetMemberInformation_Payer'
+      policy:
+        $ref: '#/definitions/responses.GetMemberInformation_Policy'
+    type: object
+  responses.GetMemberInformation_Beneficiary:
+    properties:
+      birthDate:
+        type: string
+      cardNumber:
+        type: string
+      expiredDate:
+        type: string
+      id:
+        type: integer
+      joinDate:
+        type: string
+      memberId:
+        type: string
+      patientName:
+        type: string
+    type: object
+  responses.GetMemberInformation_BeneficiaryPlan:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.GetMemberInformation_Corporate:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetMemberInformation_IndPolicy:
+    properties:
+      id:
+        type: integer
+      indPolicyNo:
+        type: string
+    type: object
+  responses.GetMemberInformation_Payer:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetMemberInformation_Policy:
+    properties:
+      id:
+        type: integer
+      policyHolder:
+        type: string
+    type: object
+  responses.GetPreDiagnose:
+    properties:
+      block:
+        type: string
+      chapter:
+        type: string
+      code:
+        type: string
+      createdDate:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.GetProviderList:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetRelatedConditions:
+    properties:
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Related Condition 1
+        type: string
+    type: object
+  responses.GetRoomClass:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetRoomType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetStatusApproval:
+    properties:
+      code:
+        type: string
+      groupName:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetStatusApprovalPreAdmission:
+    properties:
+      code:
+        type: string
+      groupName:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetStatusMonitoring:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.GetSubMedicalService:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.Global:
+    properties:
+      data: {}
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  responses.MemberInformation_BeneficiaryPlan:
+    properties:
+      id:
+        type: integer
+      planId:
+        type: integer
+    type: object
+  responses.MemberInformation_Corporate:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.MemberInformation_IndividualPolicy:
+    properties:
+      id:
+        type: integer
+      policyNo:
+        type: string
+    type: object
+  responses.MemberInformation_PolicyHolder:
+    properties:
+      id:
+        type: integer
+      policyNo:
+        type: string
+    type: object
+  responses.PatchFinalDiagnose:
+    properties:
+      caseId:
+        type: integer
+      finalDiagnose1:
+        type: integer
+      finalDiagnose2:
+        type: integer
+      finalDiagnose3:
+        type: integer
+      finalDiagnose4:
+        type: integer
+      finalDiagnose5:
+        type: integer
+      finalDiagnoseCause:
+        type: string
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  responses.PatchPreDiagnose:
+    properties:
+      caseId:
+        type: integer
+      initialDiagnose1:
+        type: integer
+      initialDiagnose2:
+        type: integer
+      initialDiagnose3:
+        type: integer
+      initialDiagnose4:
+        type: integer
+      initialDiagnose5:
+        type: integer
+      initialDiagnoseDate:
+        type: string
+    type: object
+  responses.Payer:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivity:
+    properties:
+      activityCategory:
+        $ref: '#/definitions/responses.PostActivity_ActivityCategoryMaster'
+      activityProcess:
+        type: string
+      activityStatus:
+        $ref: '#/definitions/responses.PostActivity_ActivityStatusMaster'
+      activitySubject:
+        $ref: '#/definitions/responses.PostActivity_ActivitySubjectMaster'
+      case:
+        $ref: '#/definitions/responses.PostActivity_Case'
+      createdBy:
+        type: string
+      createdDate:
+        description: CreatedDate      *time.Time                          `json:"createdDate"`
+        type: string
+      id:
+        type: integer
+      notes:
+        type: string
+    type: object
+  responses.PostActivity_ActivityCategoryMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivity_ActivityStatusMaster:
+    properties:
+      code:
+        type: string
+      groupName:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      statusDesc:
+        type: string
+    type: object
+  responses.PostActivity_ActivitySubjectMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivity_Case:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.PostActivityDocumentChecklist:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.PostActivityDocumentChecklist_Activity'
+      createdBy:
+        type: string
+      createdDate:
+        description: CreatedDate *time.Time                                      `json:"createdDate"`
+        type: string
+      docCategory:
+        $ref: '#/definitions/responses.PostActivityDocumentChecklist_DocCategoryMaster'
+      docSection:
+        $ref: '#/definitions/responses.PostActivityDocumentChecklist_DocSectionMaster'
+      docType:
+        $ref: '#/definitions/responses.PostActivityDocumentChecklist_DocTypeMaster'
+      id:
+        type: integer
+      isMarked:
+        type: boolean
+      markedBy:
+        type: string
+      markedDate:
+        description: MarkedDate  *time.Time                                      `json:"markedDate"`
+        type: string
+    type: object
+  responses.PostActivityDocumentChecklist_Activity:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.PostActivityDocumentChecklist_DocCategoryMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivityDocumentChecklist_DocSectionMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivityDocumentChecklist_DocTypeMaster:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostActivityRemark:
+    properties:
+      activity:
+        $ref: '#/definitions/responses.PostActivityRemark_Activity'
+      caller:
+        type: string
+      callerContact:
+        type: string
+      createdBy:
+        type: string
+      createdDate:
+        description: CreatedDate   *time.Time                  `json:"createdDate,omitempty"`
+        type: string
+      id:
+        type: integer
+      remark:
+        type: string
+    type: object
+  responses.PostActivityRemark_Activity:
+    properties:
+      id:
+        type: integer
+    type: object
+  responses.PostPreAdmissionAssessment:
+    properties:
+      caseAssessment:
+        $ref: '#/definitions/responses.PostPreAdmissionAssessment_CaseAssessment'
+      caseMonitoring:
+        $ref: '#/definitions/responses.PostPreAdmissionAssessment_CaseMonitoring'
+      caseRelatedCondition:
+        items:
+          $ref: '#/definitions/responses.PostPreAdmissionAssessment_CaseRelatedCondition'
+        type: array
+    type: object
+  responses.PostPreAdmissionAssessment_CaseAssessment:
+    properties:
+      createBy:
+        type: string
+      createDate:
+        type: string
+      medicNo:
+        type: string
+      practitionerName:
+        type: string
+      procedures:
+        type: string
+      roomClassId:
+        type: integer
+      roomNo:
+        type: string
+      roomPrice:
+        type: number
+      roomTypeId:
+        type: integer
+    type: object
+  responses.PostPreAdmissionAssessment_CaseMonitoring:
+    properties:
+      Id:
+        type: integer
+      caseId:
+        type: integer
+      cause:
+        type: string
+      createBy:
+        type: string
+      createDate:
+        type: string
+      generalCondition:
+        type: string
+      hospitalizeIndication:
+        type: string
+      isDeleted:
+        type: boolean
+      monitoringCategoryId:
+        type: integer
+      monitoringDate:
+        type: string
+      monitoringNote:
+        type: string
+      monitoringTime:
+        type: string
+      pressureDis:
+        type: integer
+      pressureSis:
+        type: integer
+      pulse:
+        type: integer
+      respiratory:
+        type: integer
+      symptom:
+        type: string
+      symptomDate:
+        type: string
+      temperature:
+        type: number
+      therapyPlan:
+        type: string
+    type: object
+  responses.PostPreAdmissionAssessment_CaseRelatedCondition:
+    properties:
+      isDeleted:
+        type: boolean
+      relatedConditionId:
+        type: integer
+    type: object
+  responses.PostSearchCase:
+    properties:
+      admissionDate:
+        type: string
+      beneficiary:
+        $ref: '#/definitions/responses.PostSearchCase_Beneficiary'
+      caseNo:
+        type: string
+      claimType:
+        $ref: '#/definitions/responses.PostSearchCase_ClaimType'
+      corporate:
+        $ref: '#/definitions/responses.PostSearchCase_Corporate'
+      createBy:
+        type: string
+      createDate:
+        type: string
+      dischargeDate:
+        type: string
+      doctorName:
+        type: string
+      id:
+        type: integer
+      isDeleted:
+        type: boolean
+      medicalService:
+        $ref: '#/definitions/responses.PostSearchCase_MedicalService'
+      payer:
+        $ref: '#/definitions/responses.PostSearchCase_Payer'
+      provider:
+        $ref: '#/definitions/responses.PostSearchCase_Provider'
+      registrationDate:
+        type: string
+      status:
+        $ref: '#/definitions/responses.PostSearchCase_Status'
+      subMedicalService:
+        $ref: '#/definitions/responses.PostSearchCase_SubMedicalService'
+      updateBy:
+        type: string
+      updateDate:
+        type: string
+    type: object
+  responses.PostSearchCase_Beneficiary:
+    properties:
+      beneficiaryStatusId:
+        type: integer
+      cardNumber:
+        type: string
+      clientMemberID:
+        type: string
+      effectiveDate:
+        type: string
+      expiredDate:
+        type: string
+      id:
+        type: integer
+      joinDate:
+        type: string
+      memberID:
+        type: integer
+      memberName:
+        type: string
+      policyID:
+        type: integer
+    type: object
+  responses.PostSearchCase_ClaimType:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostSearchCase_Corporate:
+    properties:
+      corporateCode:
+        type: string
+      corporateName:
+        type: string
+      id:
+        type: integer
+    type: object
+  responses.PostSearchCase_MedicalService:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostSearchCase_Payer:
+    properties:
+      id:
+        type: integer
+      payerCode:
+        type: string
+      payerName:
+        type: string
+    type: object
+  responses.PostSearchCase_Provider:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostSearchCase_Status:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PostSearchCase_SubMedicalService:
+    properties:
+      code:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+    type: object
+  responses.PutStatusApproval:
+    properties:
+      caseStatusId:
+        type: integer
+      id:
+        type: integer
+      reason:
+        type: string
+      updatedBy:
+        type: string
+      updatedDate:
+        example: "2023-01-01T00:00:00.000Z"
+        type: string
+    type: object
+info:
+  contact: {}
+  description: SMI Case Management API
+  title: SMI Case Management API
+  version: "1.0"
+paths:
+  /api/v1/Activity:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a list of activities
+      parameters:
+      - description: Status ID
+        in: query
+        name: statusID
+        required: true
+        type: integer
+      - description: Case ID
+        in: query
+        name: caseID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivity'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activities test
+      tags:
+      - Activity
+    post:
+      consumes:
+      - application/json
+      description: Create activity
+      parameters:
+      - description: Post Activity
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostActivity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.PostActivity'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Create activity
+      tags:
+      - Activity
+  /api/v1/Activity/{activityId}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve an activity
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.GetActivity'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activity
+      tags:
+      - Activity
+    patch:
+      consumes:
+      - application/json
+      description: Patch activity
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      - description: Patch Activity
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PatchActivity'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Patch activity
+      tags:
+      - Activity
+  /api/v1/Activity/{activityId}/DocumentChecklist:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a list of document checklist
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivityDocChecklist'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get document checklist
+      tags:
+      - Activity
+    post:
+      consumes:
+      - application/json
+      description: Post document checklist
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      - description: Post Document Checklist
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostActivityDocumentChecklist'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.PostActivityDocumentChecklist'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Post document checklist
+      tags:
+      - Activity
+  /api/v1/Activity/{activityId}/DocumentChecklist/{activityDocChecklistId}:
+    patch:
+      consumes:
+      - application/json
+      description: Patch document checklist
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      - description: Activity Doc Checklist ID
+        in: path
+        name: activityDocChecklistId
+        required: true
+        type: integer
+      - description: Patch Document Checklist
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PatchDocumentChecklist'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Patch document checklist
+      tags:
+      - Activity
+  /api/v1/Activity/{activityId}/Remark:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a list of activity remarks
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activity remarks
+      tags:
+      - Activity
+    post:
+      consumes:
+      - application/json
+      description: Post activity remark
+      parameters:
+      - description: Activity ID
+        in: path
+        name: activityId
+        required: true
+        type: integer
+      - description: Post Activity Remark
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostActivityRemark'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.PostActivityRemark'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Post activity remark
+      tags:
+      - Activity
+  /api/v1/ActivityCategory:
+    get:
+      consumes:
+      - application/json
+      description: Get activity categories
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivityCategory'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activity categories
+      tags:
+      - ActivityCategory
+  /api/v1/ActivityStatus:
+    get:
+      consumes:
+      - application/json
+      description: Get activity statuses
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivityStatus'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activity statuses
+      tags:
+      - ActivityStatus
+  /api/v1/ActivitySubject:
+    get:
+      consumes:
+      - application/json
+      description: Get activity subjects
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivitySubject'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get activity subjects
+      tags:
+      - ActivitySubject
+  /api/v1/Cases/{Id}:
+    get:
+      consumes:
+      - application/json
+      description: Get case by Id
+      parameters:
+      - description: Case Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      - description: Beneficiary Id
+        in: query
+        name: beneficiaryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetCasePreAdmissionData'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get case by Id
+      tags:
+      - Case
+  /api/v1/Cases/{id}/Detail:
+    get:
+      consumes:
+      - application/json
+      description: Get cases detail by case id
+      parameters:
+      - description: Case ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.GetCaseDetail'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get cases detail by case id
+      tags:
+      - Case
+  /api/v1/Cases/{id}/Summary:
+    get:
+      consumes:
+      - application/json
+      description: Get case summary
+      parameters:
+      - description: Case ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Beneficiary ID
+        in: query
+        name: beneficiaryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.GetCaseSummary'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get case summary
+      tags:
+      - Case
+  /api/v1/ClaimType:
+    get:
+      consumes:
+      - application/json
+      description: Get claim type
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetClaimType'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get claim type
+      tags:
+      - Claim
+  /api/v1/Diagnose/{caseId}:
+    get:
+      consumes:
+      - application/json
+      description: Get Initial and Final Diagnose by Case ID
+      parameters:
+      - description: Case ID
+        in: path
+        name: caseId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.GetInitialAndFinalDiagnose'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get Initial and Final Diagnose by Case ID
+      tags:
+      - Diagnose
+  /api/v1/Diagnose/Final/Update/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: Update Final Diagnose
+      parameters:
+      - description: Case ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Patch Final Diagnose
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PatchFinalDiagnose'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  $ref: '#/definitions/responses.PatchFinalDiagnose'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Update Final Diagnose
+      tags:
+      - Diagnose
+  /api/v1/DocCategory:
+    get:
+      consumes:
+      - application/json
+      description: Get all document categories
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetDocCategory'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all document categories
+      tags:
+      - DocCategory
+  /api/v1/DocSection:
+    get:
+      consumes:
+      - application/json
+      description: Get all document sections
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetDocSection'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all document sections
+      tags:
+      - DocSection
+  /api/v1/DocType:
+    get:
+      consumes:
+      - application/json
+      description: Get all document types
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetDocType'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all document types
+      tags:
+      - DocType
+  /api/v1/DocumentChecklistSection/Activity/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get Activity Document Checklist Section
+      parameters:
+      - description: Activity ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetActivityDocChecklistSec'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get Activity Document Checklist Section
+      tags:
+      - Activity
+  /api/v1/MarkedDocument/{Id}:
+    put:
+      consumes:
+      - application/json
+      description: Update document checklist
+      parameters:
+      - description: Id Acticity Document Cheklist
+        in: path
+        name: Id
+        required: true
+        type: integer
+      - description: Put Marked Document
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PutMarkedDocument'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Update document checklist
+      tags:
+      - DocChecklist
+  /api/v1/MedicalService:
+    get:
+      consumes:
+      - application/json
+      description: Get all medical services
+      parameters:
+      - description: Beneficiary ID
+        in: query
+        name: beneficiaryId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetMedicalService'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all medical services
+      tags:
+      - MedicalServices
+  /api/v1/MemberInformation/{id}:
+    get:
+      consumes:
+      - application/json
+      description: Get member information
+      parameters:
+      - description: Beneficiary ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetMemberInformation'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get member information
+      tags:
+      - Membership
+  /api/v1/PreAdmission/Assessment/Submit:
+    post:
+      consumes:
+      - application/json
+      description: Submit pre admission assessment
+      parameters:
+      - description: Pre Admission Assessment
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostPreAdmissionAssessment'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.PostPreAdmissionAssessment'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Submit pre admission assessment
+      tags:
+      - Pre Admission
+  /api/v1/PreAdmission/Assessment/Update:
+    put:
+      consumes:
+      - application/json
+      description: Update pre admission assessment
+      parameters:
+      - description: Monitoring ID
+        in: query
+        name: monitoringId
+        required: true
+        type: integer
+      - description: Case ID
+        in: query
+        name: caseId
+        required: true
+        type: integer
+      - description: Pre Admission Assessment
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PutPreAdmissionAssessment'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Update pre admission assessment
+      tags:
+      - Pre Admission
+  /api/v1/PreAdmissionAssessment/AddPreDiagnose:
+    put:
+      consumes:
+      - application/json
+      description: Add Pre Diagnose
+      parameters:
+      - description: Case Id
+        in: query
+        name: caseId
+        required: true
+        type: integer
+      - description: Submit Pre Diagnose
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PatchPreDiagnose'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.PatchPreDiagnose'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Add Pre Diagnose
+      tags:
+      - Pre Admission Assessment
+  /api/v1/PreAdmissionSubmitedForm:
+    post:
+      consumes:
+      - application/json
+      description: Create pre admission form
+      parameters:
+      - description: Pre Admission Submitted Form
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostPreAdmission'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Create pre admission form
+      tags:
+      - Pre Admission Submitted Form
+  /api/v1/PreAdmissionSubmitedForm/Update/{caseId}:
+    put:
+      consumes:
+      - application/json
+      description: Update pre admission form
+      parameters:
+      - description: Case Id
+        in: path
+        name: caseId
+        required: true
+        type: integer
+      - description: Pre Admission Submitted Form
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PutPreAdmission'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Update pre admission form
+      tags:
+      - Pre Admission Submitted Form
+  /api/v1/PreDiagnose/Search:
+    get:
+      consumes:
+      - application/json
+      description: Search ICD pre-diagnose data
+      parameters:
+      - description: ICD Code
+        in: query
+        name: code
+        type: string
+      - description: ICD Description
+        in: query
+        name: description
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetPreDiagnose'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Search pre-diagnose
+      tags:
+      - PreDiagnose
+  /api/v1/ProviderList:
+    get:
+      consumes:
+      - application/json
+      description: Get provider list
+      parameters:
+      - description: Beneficiary Id
+        in: query
+        name: beneficiaryId
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetProviderList'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get provider list
+      tags:
+      - Provider
+  /api/v1/RelatedCondition:
+    get:
+      consumes:
+      - application/json
+      description: Get related conditions
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/responses.GetRelatedConditions'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get related conditions
+      tags:
+      - Related Conditions
+  /api/v1/RoomClass:
+    get:
+      consumes:
+      - application/json
+      description: Get room class
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetRoomClass'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get room class
+      tags:
+      - RoomClass
+  /api/v1/RoomType:
+    get:
+      consumes:
+      - application/json
+      description: Get room type
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetRoomType'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get room type
+      tags:
+      - RoomType
+  /api/v1/Status/Cases/{Id}:
+    get:
+      consumes:
+      - application/json
+      description: Get status cases
+      parameters:
+      - description: Id
+        in: path
+        name: Id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetStatusMonitoring'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get status monitoring
+      tags:
+      - Status
+  /api/v1/StatusApproval/{caseId}:
+    put:
+      consumes:
+      - application/json
+      description: Update status approval
+      parameters:
+      - description: Case Id
+        in: path
+        name: caseId
+        required: true
+        type: integer
+      - description: Put Status Approval
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PutStatusApproval'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.PutStatusApproval'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Update status approval
+      tags:
+      - StatusApproval
+  /api/v1/StatusApproval/Assessment/{caseId}:
+    get:
+      consumes:
+      - application/json
+      description: Get status approval
+      parameters:
+      - description: Case Id
+        in: path
+        name: caseId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetStatusApproval'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get status approval
+      tags:
+      - StatusApproval
+  /api/v1/StatusApproval/PreAdmission:
+    get:
+      consumes:
+      - application/json
+      description: Get status approval pre-admission
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetStatusApprovalPreAdmission'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get status approval pre-admission
+      tags:
+      - StatusApproval
+  /api/v1/SubMedicalService:
+    get:
+      consumes:
+      - application/json
+      description: Get all sub medical services
+      parameters:
+      - description: Medical Service ID
+        in: query
+        name: medicalServiceId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetSubMedicalService'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all sub medical services
+      tags:
+      - SubMedicalServices
+  /api/v1/ViewDocumentChecklist:
+    get:
+      consumes:
+      - application/json
+      description: Get all document checklist by case id
+      parameters:
+      - description: Case ID
+        in: query
+        name: caseId
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.GetDocChecklist'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Get all document checklist by case id
+      tags:
+      - DocChecklist
+  /api/v2/Cases/Search:
+    post:
+      consumes:
+      - application/json
+      description: Search cases
+      parameters:
+      - description: Search cases
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/requests.PostSearchCase'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/responses.Global'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/responses.PostSearchCase'
+                  type: array
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/responses.Global'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/responses.Global'
+      security:
+      - BearerToken: []
+      summary: Search cases
+      tags:
+      - Case
+securityDefinitions:
+  BearerToken:
+    description: Please insert JWT with "Bearer " into field
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

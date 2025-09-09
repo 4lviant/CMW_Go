@@ -1,0 +1,28 @@
+# Compiled Object files, Static and Dynamic libs (Shared Objects)
+*.o
+*.a
+*.so
+
+# Folders
+_vendor/
+dist/
+node_modules/
+tmp/
+
+# Go specific
+# Binary executables
+*.exe
+*.out
+
+# Log files
+*.log
+
+# IDEs and Editors
+.idea/
+# .vscode/
+
+# Dependency directories
+vendor/
+
+# Custom tests folder
+tests/
